@@ -51,8 +51,9 @@ class DatabaseHelper {
       )
     ''');
 
-    // To honor your "IDENTITY(2025000, 1)" requirement:
-    await db.execute("INSERT INTO sqlite_sequence (name, seq) VALUES ('Users', 2024999)");
+    // THE FIX: Insert a dummy user to initialize the sequence, then delete it.
+    await db.execute("INSERT INTO Users (user_id, user_name) VALUES (2024999, 'Dummy_Init')");
+    await db.execute("DELETE FROM Users WHERE user_id = 2024999");
   }
 
   Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
@@ -73,10 +74,11 @@ class DatabaseHelper {
         )
       ''');
 
-      await db.execute("INSERT INTO sqlite_sequence (name, seq) VALUES ('Users', 2024999)");
+      // Apply the same fix here
+      await db.execute("INSERT INTO Users (user_id, user_name) VALUES (2024999, 'Dummy_Init')");
+      await db.execute("DELETE FROM Users WHERE user_id = 2024999");
     }
   }
-
   // --- LOGS METHODS ---
   Future<int> insertLog(Map<String, dynamic> row) async {
     Database db = await database;

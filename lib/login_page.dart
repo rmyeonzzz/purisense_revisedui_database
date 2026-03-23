@@ -25,7 +25,7 @@ class _LoginPageState extends State<LoginPage> {
 
     final users = await _dbHelper.getUsers();
     var user = users.firstWhere(
-      (u) => u['user_name'].toString().toLowerCase() == name.toLowerCase(),
+          (u) => u['user_name'].toString().toLowerCase() == name.toLowerCase(),
       orElse: () => {},
     );
 
@@ -34,7 +34,7 @@ class _LoginPageState extends State<LoginPage> {
     if (user.isEmpty) {
       _showSnackBar("User not found. Please sign up.");
     } else {
-      _showSnackBar("Welcome back, $name (ID: ${user['user_id']})");
+      _showSnackBar("Welcome back, $name");
       if (mounted) {
         Navigator.pushReplacement(
           context,
@@ -53,7 +53,6 @@ class _LoginPageState extends State<LoginPage> {
 
     setState(() => _isLoading = true);
 
-    // Check if user already exists
     final users = await _dbHelper.getUsers();
     bool exists = users.any((u) => u['user_name'].toString().toLowerCase() == name.toLowerCase());
 
@@ -61,8 +60,8 @@ class _LoginPageState extends State<LoginPage> {
       _showSnackBar("User already exists. Please login.");
     } else {
       int id = await _dbHelper.insertUser(name);
-      _showSnackBar("Account created! Your ID is $id");
-      
+      _showSnackBar("Account created! Welcome, $name.");
+
       if (mounted) {
         Navigator.pushReplacement(
           context,
@@ -122,13 +121,14 @@ class _LoginPageState extends State<LoginPage> {
                       prefixIcon: const Icon(Icons.person_outline),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(15),
+                        borderSide: BorderSide.none,
                       ),
                       filled: true,
                       fillColor: Colors.white.withOpacity(0.5),
                     ),
                   ),
                   const SizedBox(height: 30),
-                  
+
                   // Login Button
                   SizedBox(
                     width: double.infinity,
@@ -140,18 +140,19 @@ class _LoginPageState extends State<LoginPage> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15),
                         ),
+                        elevation: 2,
                       ),
                       child: _isLoading
                           ? const CircularProgressIndicator(color: Colors.white)
                           : const Text(
-                              "Login",
-                              style: TextStyle(fontSize: 18, color: Colors.white),
-                            ),
+                        "Login",
+                        style: TextStyle(fontSize: 18, color: Colors.white, fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ),
-                  
+
                   const SizedBox(height: 15),
-                  
+
                   // Sign Up Button
                   SizedBox(
                     width: double.infinity,
@@ -166,7 +167,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       child: const Text(
                         "Create Account",
-                        style: TextStyle(fontSize: 18, color: Color(0xFF004B87)),
+                        style: TextStyle(fontSize: 18, color: Color(0xFF004B87), fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
